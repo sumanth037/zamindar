@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mana Zamindar's | Bagara Rice, Chicken Joint & Prawns</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --bg-deep: #F1E7DA;
+      --card: #FFFDF9;
+      --terracotta: #B85042;
+      --terracotta-dark: #933A2E;
+      --turmeric: #D99B26;
+      --tamarind: #5C2C1D;
+      --leaf: #3A5A40;
+      --ink: #2B2623;
+      --muted: #5C534C;
+      --border: rgba(43, 38, 35, 0.12);
+      --serif: 'Fraunces', 'Noto Sans Telugu', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', 'Noto Sans Telugu', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: var(--serif); line-height: 1.22; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    .container { width: min(1160px, 90vw); margin: 0 auto; }
+
+    /* Language Welcome Overlay */
+    .lang-modal {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(43, 38, 35, 0.86);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.5rem;
+    }
+    .lang-modal.hidden { display: none; }
+    .lang-box {
+      background: var(--card);
+      max-width: 480px; width: 100%;
+      padding: 2.5rem 2rem;
+      border-radius: 32px 14px 32px 14px;
+      text-align: center;
+      border: 2px solid var(--turmeric);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+    }
+    .lang-box h2 { font-size: 1.85rem; margin-bottom: 0.5rem; color: var(--terracotta); }
+    .lang-box p { color: var(--muted); margin-bottom: 1.75rem; font-size: 0.98rem; }
+    .lang-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .lang-choice-btn {
+      padding: 1rem; border-radius: 20px 10px 20px 10px;
+      border: 2px solid var(--leaf); background: var(--bg);
+      font-family: var(--sans); font-size: 1.05rem; font-weight: 700;
+      color: var(--ink); cursor: pointer; transition: 0.25s ease;
+    }
+    .lang-choice-btn:hover { background: var(--leaf); color: #fff; transform: translateY(-3px); }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(250, 246, 240, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.95rem 0; gap: 1rem;
+    }
+    .logo-title { font-family: var(--serif); font-size: 1.55rem; font-weight: 700; display: block; }
+    .logo-sub { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--leaf); font-weight: 700; }
+    .nav-links { display: flex; gap: 1.6rem; list-style: none; font-weight: 500; font-size: 0.94rem; }
+    .nav-links a:hover { color: var(--terracotta); }
+    .nav-actions { display: flex; align-items: center; gap: 0.65rem; }
+    .lang-pill {
+      display: inline-flex; border: 1.5px solid var(--leaf); border-radius: 999px; overflow: hidden;
+    }
+    .lang-pill button {
+      border: none; background: transparent; padding: 0.35rem 0.75rem;
+      font-size: 0.82rem; font-weight: 700; cursor: pointer; color: var(--ink);
+    }
+    .lang-pill button.active { background: var(--leaf); color: #fff; }
+    .btn {
+      display: inline-block; background: var(--terracotta); color: #fff;
+      padding: 0.75rem 1.4rem; border-radius: 22px 10px 22px 10px;
+      font-weight: 600; font-size: 0.92rem; transition: 0.3s ease;
+    }
+    .btn:hover { background: var(--terracotta-dark); transform: translateY(-2px); }
+
+    /* Hero */
+    .hero { padding: 4rem 0 5rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 3rem; align-items: center; }
+    .eyebrow {
+      display: inline-block; font-size: 0.8rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--terracotta); margin-bottom: 0.75rem;
+    }
+    .hero h1 { font-size: clamp(2.2rem, 4.4vw, 3.5rem); margin-bottom: 1.1rem; }
+    .hero h1 span { color: var(--terracotta); font-style: italic; }
+    .hero p { color: var(--muted); font-size: 1.06rem; margin-bottom: 1.8rem; max-width: 52ch; }
+    .hero-frame {
+      border-radius: 56% 44% 48% 52% / 46% 54% 46% 54%;
+      overflow: hidden; border: 6px solid var(--card);
+      box-shadow: 0 20px 45px rgba(43,38,35,0.16);
+      aspect-ratio: 4/4.1; background: var(--bg-deep);
+    }
+    .hero-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Sensory Preparation Story */
+    .sensory {
+      padding: 4.5rem 0; background: var(--bg-deep);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 3rem; }
+    .sec-head h2 { font-size: clamp(1.9rem, 3.5vw, 2.75rem); margin-bottom: 0.7rem; }
+    .sec-head p { color: var(--muted); }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .step-card {
+      background: var(--card); padding: 1.8rem;
+      border-radius: 26px 12px 26px 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(43,38,35,0.06);
+    }
+    .step-num {
+      display: inline-block; background: rgba(217,155,38,0.2);
+      color: var(--tamarind); font-weight: 700; font-size: 0.8rem;
+      padding: 0.25rem 0.75rem; border-radius: 999px; margin-bottom: 0.85rem;
+    }
+    .step-card h3 { font-size: 1.28rem; color: var(--terracotta); margin-bottom: 0.65rem; }
+    .step-card p { font-size: 0.95rem; color: var(--muted); }
+
+    /* Menu */
+    .menu { padding: 4.5rem 0; }
+    .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; margin-bottom: 2.5rem; }
+    .filter-btn {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 0.6rem 1.25rem; border-radius: 999px;
+      font-weight: 600; font-size: 0.9rem; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--leaf); color: #fff; border-color: var(--leaf); }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.6rem; }
+    .card {
+      background: var(--card); border-radius: 24px 12px 24px 12px;
+      overflow: hidden; border: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(43,38,35,0.07);
+      display: flex; flex-direction: column;
+    }
+    .card.hidden { display: none; }
+    .card-img { position: relative; aspect-ratio: 16/11; background: var(--bg-deep); overflow: hidden; }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; }
+    .tag {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(255,253,249,0.95); padding: 0.25rem 0.7rem;
+      border-radius: 999px; font-size: 0.75rem; font-weight: 700;
+    }
+    .tag.nonveg { color: var(--terracotta); }
+    .tag.veg { color: var(--leaf); }
+    .card-body { padding: 1.35rem; flex: 1; display: flex; flex-direction: column; }
+    .card-top { display: flex; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .card-top h3 { font-size: 1.18rem; }
+    .price { font-family: var(--serif); font-weight: 700; color: var(--terracotta); font-size: 1.12rem; }
+    .card-body p { font-size: 0.92rem; color: var(--muted); flex: 1; }
+
+    /* Footer */
+    footer { background: var(--ink); color: #EAE2D7; padding: 3.5rem 0 2rem; }
+    .foot-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .foot-grid h3 { color: #fff; margin-bottom: 0.6rem; }
+    .foot-grid h4 { color: var(--turmeric); font-family: var(--sans); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem; }
+    .foot-grid p, .foot-grid li { font-size: 0.92rem; color: #C9BFB4; list-style: none; margin-bottom: 0.45rem; }
+    .wa-btn { display: inline-block; margin-top: 1rem; background: var(--leaf); color: #fff; padding: 0.7rem 1.3rem; border-radius: 18px 8px 18px 8px; font-weight: 600; font-size: 0.9rem; }
+    .copy { text-align: center; padding-top: 1.5rem; font-size: 0.84rem; color: #9E9489; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .steps-grid, .foot-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. INITIAL LANGUAGE SELECTOR MODAL -->
+  <div class="lang-modal" id="langModal" role="dialog" aria-modal="true" aria-labelledby="langTitle">
+    <div class="lang-box">
+      <h2 id="langTitle">మన జమీందార్స్ • Mana Zamindar's</h2>
+      <p>మీకు నచ్చిన భాషను ఎంచుకోండి<br>Choose your preferred language to explore the feast</p>
+      <div class="lang-choices">
+        <button class="lang-choice-btn" onclick="setLanguage('te')">తెలుగు (Telugu)</button>
+        <button class="lang-choice-btn" onclick="setLanguage('en')">English</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container nav">
+      <a href="#">
+        <span class="logo-title" data-i18n="brandName">Mana Zamindar's</span>
+        <span class="logo-sub" data-i18n="brandTag">Bagara • Chicken Joint • Prawns</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#craving" data-i18n="navPrep">The Preparation</a></li>
+        <li><a href="#menu" data-i18n="navMenu">Signature Menu</a></li>
+        <li><a href="#visit" data-i18n="navVisit">Visit Us</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <div class="lang-pill" aria-label="Language Switcher">
+          <button id="btn-te" onclick="setLanguage('te')">తెలుగు</button>
+          <button id="btn-en" class="active" onclick="setLanguage('en')">EN</button>
+        </div>
+        <a href="#visit" class="btn" data-i18n="navCta">Reserve / Order</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow" data-i18n="heroEyebrow">Telangana Royal Kitchen</span>
+        <h1 data-i18n="heroTitle">Steaming <span>Bagara Rice</span>, Crispy Chicken Joint &amp; Tangy Prawns.</h1>
+        <p data-i18n="heroDesc">
+          Picture a warm brass plate of ghee-kissed Bagara rice, a golden-roasted Chicken Joint falling off the bone, and spicy tamarind-tempered Prawns gravy—topped with a fresh squeeze of tangy lime.
+        </p>
+        <a href="#menu" class="btn" data-i18n="heroBtn">Taste the Menu</a>
+      </div>
+
+      <div class="hero-frame">
+        <img
+          src="https://unsplash.com"
+          alt="Aromatic Bagara rice platter served with roasted chicken joint, spicy prawns curry, and fresh lime wedges"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. MOUTHWATERING PREPARATION STORY -->
+  <section class="sensory" id="craving">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow" data-i18n="prepEyebrow">From Flame to Plate</span>
+        <h2 data-i18n="prepTitle">Why Your Mouth Waters Before the First Bite</h2>
+        <p data-i18n="prepSub">Every pot is slow-cooked so the crackle of whole spices, the tang of old tamarind, and the aroma of pure ghee awaken your senses.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num" data-i18n="step1Tag">01 • The Ghee &amp; Spice Crackle</span>
+          <h3 data-i18n="step1Title">Sizzling Shahi Jeera &amp; Pudina</h3>
+          <p data-i18n="step1Desc">
+            Aged rice grains meet pure cow ghee, crispy golden-fried onions, star anise, and crushed mint leaves—sealed on slow dum so every grain glistens with warmth.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num" data-i18n="step2Tag">02 • The Tangy Tamarind Reduction</span>
+          <h3 data-i18n="step2Title">Old Tamarind, Pepper &amp; Fresh Lime</h3>
+          <p data-i18n="step2Desc">
+            Just like the instant rush of biting into raw tamarind or freshly squeezed lime, our prawn and meat gravies simmer with roasted Guntur chillies and tangy tamarind pulp until rich oil rises to the top.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <span class="step-num" data-i18n="step3Tag">03 • The Roasted Joint &amp; Prawns</span>
+          <h3 data-i18n="step3Title">Charred Masala Crust, Juicy Center</h3>
+          <p data-i18n="step3Desc">
+            Whole chicken leg joints marinated overnight in stone-ground ginger, garlic, and red chilli are slow-roasted until the edges crisp up while the meat stays tender beside juicy coastal prawns.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MENU WITH CHICKEN JOINT, PRAWNS & VEG FAVORITES -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow" data-i18n="menuEyebrow">Heirloom Feast</span>
+        <h2 data-i18n="menuTitle">Bagara Rice, Chicken Joint &amp; Prawns</h2>
+        <p data-i18n="menuSub">Filter between our signature non-vegetarian feasts and traditional vegetarian gravies.</p>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all" data-i18n="filtAll">All Dishes</button>
+        <button class="filter-btn" data-filter="nonveg" data-i18n="filtNonVeg">Chicken Joint &amp; Prawns</button>
+        <button class="filter-btn" data-filter="veg" data-i18n="filtVeg">Pure Veg Gravies</button>
+      </div>
+
+      <div class="menu-grid">
+        <article class="card" data-category="nonveg">
+          <div class="card-img">
+            <span class="tag nonveg" data-i18n="tagNonVeg">Non-Veg Signature</span>
+            <img
+              src="https://unsplash.com"
+              alt="Bagara rice served with roasted Chicken Joint and spicy Prawns masala"
+            />
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3 data-i18n="d1Title">Zamindar's Bagara, Chicken Joint &amp; Prawns</h3>
+              <span class="price">₹440</span>
+            </div>
+            <p data-i18n="d1Desc">
+              Our crown jewel: fragrant ghee Bagara rice served with a spicy roasted Chicken Joint, tangy tiger prawns gravy, dalcha, onion rings, and fresh lime.
+            </p>
+          </div>
+        </article>
+
+        <article class="card" data-category="nonveg">
+          <div class="card-img">
+            <span class="tag nonveg" data-i18n="tagNonVeg">Non-Veg Signature</span>
+            <img
+              src="https://unsplash.com"
+              alt="Ghee Bagara rice paired with spicy Telangana Chicken Joint roast"
+            />
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3 data-i18n="d2Title">Bagara Rice &amp; Spicy Chicken Joint</h3>
+              <span class="price">₹330</span>
+            </div>
+            <p data-i18n="d2Desc">
+              Whole chicken joint slow-cooked in fiery Telangana masala and curry leaves, laid over steaming Bagara rice with cooling mint raita.
+            </p>
+          </div>
+        </article>
+
+        <article class="card" data-category="nonveg">
+          <div class="card-img">
+            <span class="tag nonveg" data-i18n="tagNonVeg">Non-Veg Signature</span>
+            <img
+              src="https://unsplash.com"
+              alt="Tangy spicy prawns curry with aromatic Bagara rice"
+            />
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3 data-i18n="d3Title">Royyala Iguru (Prawns) &amp; Bagara</h3>
+              <span class="price">₹390</span>
+            </div>
+            <p data-i18n="d3Desc">
+              Juicy prawns simmered in a mouthwatering tamarind, crushed pepper, and caramelized onion reduction made to soak into hot Bagara rice.
+            </p>
+          </div>
+        </article>
+
+        <article class="card" data-category="veg">
+          <div class="card-img">
+            <span class="tag veg" data-i18n="tagVeg">Pure Veg</span>
+            <img
+              src="https://unsplash.com"
+              alt="Gutti Vankaya stuffed brinjal curry with Bagara rice"
+            />
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3 data-i18n="d4Title">Gutti Vankaya &amp; Bagara Thali</h3>
+              <span class="price">₹260</span>
+            </div>
+            <p data-i18n="d4Desc">
+              Tender baby brinjals stuffed with roasted sesame, peanuts, and tangy tamarind spice paste, paired with aromatic Bagara rice and mirchi ka salan.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- FOOTER -->
+  <footer id="visit">
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <h3 data-i18n="brandName">Mana Zamindar's</h3>
+          <p data-i18n="footTag">
+            Authentic Telangana Bagara rice, slow-roasted Chicken Joints, and tangy Prawns cooked fresh every day.
+          </p>
+          <a
+            href="https://wa.me."
+            target="_blank"
+            rel="noopener"
+            class="wa-btn"
+            data-i18n="waBtn"
+          >
+            Order on WhatsApp
+          </a>
+        </div>
+
+        <div>
+          <h4 data-i18n="footHoursTitle">Kitchen Timings</h4>
+          <ul>
+            <li data-i18n="footLunch">Lunch Feast: 12:00 PM – 3:45 PM</li>
+            <li data-i18n="footDinner">Dinner Feast: 7:00 PM – 11:00 PM</li>
+            <li data-i18n="footDays">Open All 7 Days</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 data-i18n="footLocTitle">Location</h4>
+          <ul>
+            <li data-i18n="footAddr">Hyderabad, Telangana</li>
+            <li>+91 98765 43210</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="copy" data-i18n="footCopy">
+        © 2026 Mana Zamindar's. Crafted with pure ghee, tamarind &amp; whole spices.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const translations = {
+      en: {
+        brandName: "Mana Zamindar's",
+        brandTag: "Bagara • Chicken Joint • Prawns",
+        navPrep: "The Preparation",
+        navMenu: "Signature Menu",
+        navVisit: "Visit Us",
+        navCta: "Reserve / Order",
+        heroEyebrow: "Telangana Royal Kitchen",
+        heroTitle: "Steaming <span>Bagara Rice</span>, Crispy Chicken Joint &amp; Tangy Prawns.",
+        heroDesc: "Picture a warm brass plate of ghee-kissed Bagara rice, a golden-roasted Chicken Joint falling off the bone, and spicy tamarind-tempered Prawns gravy—topped with a fresh squeeze of tangy lime.",
+        heroBtn: "Taste the Menu",
+        prepEyebrow: "From Flame to Plate",
+        prepTitle: "Why Your Mouth Waters Before the First Bite",
+        prepSub: "Every pot is slow-cooked so the crackle of whole spices, the tang of old tamarind, and the aroma of pure ghee awaken your senses.",
+        step1Tag: "01 • The Ghee &amp; Spice Crackle",
+        step1Title: "Sizzling Shahi Jeera &amp; Pudina",
+        step1Desc: "Aged rice grains meet pure cow ghee, crispy golden-fried onions, star anise, and crushed mint leaves—sealed on slow dum so every grain glistens with warmth.",
+        step2Tag: "02 • The Tangy Tamarind Reduction",
+        step2Title: "Old Tamarind, Pepper &amp; Fresh Lime",
+        step2Desc: "Just like the instant rush of biting into raw tamarind or freshly squeezed lime, our prawn and meat gravies simmer with roasted Guntur chillies and tangy tamarind pulp until rich oil rises to the top.",
+        step3Tag: "03 • The Roasted Joint &amp; Prawns",
+        step3Title: "Charred Masala Crust, Juicy Center",
+        step3Desc: "Whole chicken leg joints marinated overnight in stone-ground ginger, garlic, and red chilli are slow-roasted until the edges crisp up while the meat stays tender beside juicy coastal prawns.",
+        menuEyebrow: "Heirloom Feast",
+        menuTitle: "Bagara Rice, Chicken Joint &amp; Prawns",
+        menuSub: "Filter between our signature non-vegetarian feasts and traditional vegetarian gravies.",
+        filtAll: "All Dishes",
+        filtNonVeg: "Chicken Joint &amp; Prawns",
+        filtVeg: "Pure Veg Gravies",
+        tagNonVeg: "Non-Veg Signature",
+        tagVeg: "Pure Veg",
+        d1Title: "Zamindar's Bagara, Chicken Joint &amp; Prawns",
+        d1Desc: "Our crown jewel: fragrant ghee Bagara rice served with a spicy roasted Chicken Joint, tangy tiger prawns gravy, dalcha, onion rings, and fresh lime.",
+        d2Title: "Bagara Rice &amp; Spicy Chicken Joint",
+        d2Desc: "Whole chicken joint slow-cooked in fiery Telangana masala and curry leaves, laid over steaming Bagara rice with cooling mint raita.",
+        d3Title: "Royyala Iguru (Prawns) &amp; Bagara",
+        d3Desc: "Juicy prawns simmered in a mouthwatering tamarind, crushed pepper, and caramelized onion reduction made to soak into hot Bagara rice.",
+        d4Title: "Gutti Vankaya &amp; Bagara Thali",
+        d4Desc: "Tender baby brinjals stuffed with roasted sesame, peanuts, and tangy tamarind spice paste, paired with aromatic Bagara rice and mirchi ka salan.",
+        footTag: "Authentic Telangana Bagara rice, slow-roasted Chicken Joints, and tangy Prawns cooked fresh every day.",
+        waBtn: "Order on WhatsApp",
+        footHoursTitle: "Kitchen Timings",
+        footLunch: "Lunch Feast: 12:00 PM – 3:45 PM",
+        footDinner: "Dinner Feast: 7:00 PM – 11:00 PM",
+        footDays: "Open All 7 Days",
+        footLocTitle: "Location",
+        footAddr: "Hyderabad, Telangana",
+        footCopy: "© 2026 Mana Zamindar's. Crafted with pure ghee, tamarind &amp; whole spices."
+      },
+      te: {
+        brandName: "మన జమీందార్స్",
+        brandTag: "బగారా రైస్ • చికెన్ జాయింట్ • రొయ్యల ఇగురు",
+        navPrep: "తయారీ విధానం",
+        navMenu: "మా మెనూ",
+        navVisit: "సంప్రదించండి",
+        navCta: "ఆర్డర్ చేయండి",
+        heroEyebrow: "తెలంగాణ రాజరికపు వంటశాల",
+        heroTitle: "వేడివేడి <span>బగారా రైస్</span>, మసాలా చికెన్ జాయింట్ &amp; పుల్లపుల్లని రొయ్యల ఇగురు.",
+        heroDesc: "స్వచ్ఛమైన నెయ్యిలో వేయించిన సువాసనభరితమైన బగారా అన్నం, ఎముక నుండి విడిపోయే కరకరలాడే చికెన్ జాయింట్, చింతపండు పులుపుతో ఉడికిన రొయ్యల కూర—పైనుండి తాజా నిమ్మరసం పిండుకుని తింటే ఆ రుచే వేరు!",
+        heroBtn: "మెనూ చూడండి",
+        prepEyebrow: "పొయ్యి నుండి పళ్ళెం వరకు",
+        prepTitle: "మొదటి ముద్దకు ముందే నోరూరించే మా వంట రహస్యం",
+        prepSub: "చింతపండు, నిమ్మకాయ చూసినప్పుడు నోట్లో నీళ్లూరినట్లుగా... మా మసాలాల ఘుమఘుమలు మీ ఆకలిని రెట్టింపు చేస్తాయి.",
+        step1Tag: "01 • నెయ్యి &amp; మసాలా దినుసుల తాలింపు",
+        step1Title: "షాహీ జీరా &amp; పుదీనా సువాసన",
+        step1Desc: "పాత బియ్యాన్ని స్వచ్ఛమైన ఆవు నెయ్యి, బంగారు రంగులో వేయించిన ఉల్లిపాయలు, అనాస పువ్వు, తాజా పుదీనా ఆకులతో దమ్ మీద ఉడికిస్తాము. ప్రతి మెతుకు అద్భుతమైన రుచితో మెరిసిపోతుంది.",
+        step2Tag: "02 • చింతపండు &amp; నిమ్మరసం పులుపు",
+        step2Title: "పాత చింతపండు, మిరియాలు &amp; తాజా నిమ్మకాయ",
+        step2Desc: "చింతపండు లేదా నిమ్మకాయ తగిలినప్పుడు కలిగే ఆ తియ్యటి-పుల్లటి అనుభూతిలాగే, గుంటూరు మిరపకాయలు మరియు చింతపండు గుజ్జుతో రొయ్యల కూరను నూనె పైకి తేలే వరకు సన్నని సెగపై ఉడికిస్తాము.",
+        step3Tag: "03 • రోస్ట్ చేసిన చికెన్ జాయింట్ &amp; రొయ్యలు",
+        step3Title: "బయట కరకరలాడుతూ, లోపల జ్యూసీగా",
+        step3Desc: "రాత్రంతా అల్లం-వెల్లుల్లి, కారం మసాలాలో ఊరిన పూర్తి చికెన్ జాయింట్లను నిదానంగా రోస్ట్ చేస్తాము. పక్కనే కారంగా ఉండే రొయ్యల ఇగురు తోడైతే ఆ విందు మర్చిపోలేరు.",
+        menuEyebrow: "జమీందార్ విందు",
+        menuTitle: "బగారా రైస్, చికెన్ జాయింట్ &amp; రొయ్యల వంటకాలు",
+        menuSub: "మా ప్రత్యేక నాన్-వెజ్ మరియు సంప్రదాయ వెజ్ వంటకాలను ఎంచుకోండి.",
+        filtAll: "అన్ని వంటకాలు",
+        filtNonVeg: "చికెన్ జాయింట్ &amp; రొయ్యలు",
+        filtVeg: "శాకాహార కూరలు",
+        tagNonVeg: "నాన్-వెజ్ స్పెషల్",
+        tagVeg: "ప్యూర్ వెజ్",
+        d1Title: "జమీందార్స్ బగారా, చికెన్ జాయింట్ &amp; రొయ్యల విందు",
+        d1Desc: "మా అత్యంత ప్రత్యేక వంటకం: నెయ్యి బగారా రైస్, మసాలా రోస్ట్ చికెన్ జాయింట్, పుల్లపుల్లని రొయ్యల ఇగురు, దాల్చా, ఉల్లిపాయ ముక్కలు మరియు తాజా నిమ్మకాయతో.",
+        d2Title: "బగారా రైస్ &amp; స్పైసీ చికెన్ జాయింట్",
+        d2Desc: "కరివేపాకు, తెలంగాణ మసాలాలో వేయించిన పూర్తి చికెన్ జాయింట్, వేడివేడి బగారా అన్నం మరియు చల్లటి పుదీనా రైతాతో.",
+        d3Title: "రొయ్యల ఇగురు &amp; బగారా రైస్",
+        d3Desc: "చింతపండు పులుపు, మిరియాల ఘాటుతో ఉడికించిన రొయ్యల ఇగురు—వేడి బగారా అన్నంలో కలుపుకుని తింటే అద్భుతంగా ఉంటుంది.",
+        d4Title: "గుత్తి వంకాయ &amp; బగారా థాలీ",
+        d4Desc: "నువ్వులు, పల్లీలు, చింతపండు మసాలా నింపి ఉడికించిన లేత గుత్తి వంకాయ కూర, సువాసనభరితమైన బగారా రైస్ మరియు మిర్చీ కా సాలన్ తో.",
+        footTag: "ప్రతిరోజూ తాజాగా తయారుచేసే అసలైన తెలంగాణ బగారా రైస్, చికెన్ జాయింట్ మరియు రొయ్యల వంటకాలు.",
+        waBtn: "వాట్సాప్‌లో ఆర్డర్ చేయండి",
+        footHoursTitle: "వంటశాల సమయాలు",
+        footLunch: "మధ్యాహ్న విందు: 12:00 PM – 3:45 PM",
+        footDinner: "రాత్రి విందు: 7:00 PM – 11:00 PM",
+        footDays: "వారంలో 7 రోజులు తెరిచి ఉంటుంది",
+        footLocTitle: "చిరునామా",
+        footAddr: "హైదరాబాద్, తెలంగాణ",
+        footCopy: "© 2026 మన జమీందార్స్. స్వచ్ఛమైన నెయ్యి, చింతపండు &amp; మసాలా దినుసులతో ప్రేమతో తయారుచేయబడింది."
+      }
+    };
+
+    function setLanguage(lang) {
+      const dict = translations[lang] || translations.en;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-te').classList.toggle('active', lang === 'te');
+      document.getElementById('langModal').classList.add('hidden');
+    }
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.card').forEach(card => {
+          card.classList.toggle('hidden', filter !== 'all' && card.getAttribute('data-category') !== filter);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
