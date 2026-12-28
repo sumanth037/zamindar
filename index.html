@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mana Zamindar's | Heirloom Bagara Rice & Heritage Curries</title>
+  <meta name="description" content="Slow-cooked Telangana Bagara rice paired with heirloom vegetarian and non-vegetarian curries at Mana Zamindar's." />
+
+  <!-- Google Fonts: Fraunces (Warm Expressive Serif) & Plus Jakarta Sans (Clean Humanist Sans) -->
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & ORGANIC TEXTURE SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-parchment: #FAF6F0;
+      --bg-parchment-deep: #F2EAE0;
+      --surface-card: #FFFDF9;
+      --terracotta: #B85042;
+      --terracotta-dark: #963D31;
+      --turmeric: #D99B26;
+      --turmeric-soft: rgba(217, 155, 38, 0.16);
+      --banana-leaf: #3A5A40;
+      --banana-leaf-soft: rgba(58, 90, 64, 0.12);
+      --charcoal: #2B2623;
+      --charcoal-muted: #5C534C;
+      --border-organic: rgba(43, 38, 35, 0.12);
+
+      --font-serif: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-blob-1: 58% 42% 48% 52% / 46% 54% 46% 54%;
+      --radius-blob-2: 42% 58% 53% 47% / 55% 44% 56% 45%;
+      --radius-card: 26px 14px 28px 16px;
+      --radius-pill: 999px;
+
+      --shadow-warm: 0 18px 40px -15px rgba(43, 38, 35, 0.12);
+      --shadow-card: 0 10px 28px -10px rgba(43, 38, 35, 0.08);
+      --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-parchment);
+      color: var(--charcoal);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle Handcrafted Paper Grain Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--charcoal);
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1180px, 90vw);
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--terracotta);
+      margin-bottom: 0.85rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background-color: var(--turmeric);
+      border-radius: 2px;
+    }
+
+    /* ==========================================================================
+       2. STICKY GLASSMORPHIC HEADER
+       ========================================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(250, 246, 240, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-organic);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 700;
+      color: var(--charcoal);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tagline {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--banana-leaf);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--charcoal-muted);
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 2px;
+      background: var(--terracotta);
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--charcoal);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: var(--terracotta);
+      color: #FFFDF9;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.78rem 1.5rem;
+      border-radius: 24px 12px 24px 12px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -6px rgba(184, 80, 66, 0.45);
+      transition: var(--transition-smooth);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--terracotta-dark);
+      transform: translateY(-2px);
+      border-radius: 14px 24px 14px 24px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: transparent;
+      color: var(--banana-leaf);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.75rem 1.45rem;
+      border: 1.5px solid var(--banana-leaf);
+      border-radius: 14px 24px 14px 24px;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--banana-leaf);
+      color: #FFFDF9;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-organic);
+      border-radius: 10px;
+      padding: 0.45rem 0.65rem;
+      font-size: 1.25rem;
+      color: var(--charcoal);
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION (ORGANIC ASYMMETRIC SPLIT)
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(4rem, 8vw, 6.5rem);
+      overflow: hidden;
+    }
+
+    /* Soft Organic Ambient Blobs */
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -10%;
+      right: -8%;
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(217, 155, 38, 0.14) 0%, rgba(250, 246, 240, 0) 70%);
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.45rem, 4.8vw, 3.85rem);
+      letter-spacing: -0.025em;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-content h1 span {
+      color: var(--terracotta);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+      color: var(--charcoal-muted);
+      max-width: 54ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+      padding-top: 1.5rem;
+      border-top: 1px dashed var(--border-organic);
+    }
+
+    .hero-note-item strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--banana-leaf);
+    }
+
+    .hero-note-item span {
+      font-size: 0.85rem;
+      color: var(--charcoal-muted);
+    }
+
+    /* Organic Framed Hero Showcase */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-blob-backdrop {
+      position: absolute;
+      width: 96%;
+      height: 96%;
+      background: linear-gradient(135deg, var(--turmeric-soft), rgba(184, 80, 66, 0.16));
+      border-radius: var(--radius-blob-2);
+      transform: rotate(-6deg);
+      z-index: 0;
+    }
+
+    .hero-image-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 490px;
+      aspect-ratio: 4 / 4.3;
+      border-radius: var(--radius-blob-1);
+      overflow: hidden;
+      border: 6px solid var(--surface-card);
+      box-shadow: var(--shadow-warm);
+      background-color: var(--bg-parchment-deep);
+    }
+
+    .hero-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .hero-image-frame:hover img {
+      transform: scale(1.04);
+    }
+
+    .floating-badge {
+      position: absolute;
+      bottom: 18px;
+      left: -12px;
+      z-index: 2;
+      background: var(--surface-card);
+      padding: 0.85rem 1.2rem;
+      border-radius: 22px 10px 22px 10px;
+      box-shadow: var(--shadow-warm);
+      border: 1px solid var(--border-organic);
+      max-width: 230px;
+    }
+
+.floating-badge-label {
+font-size: 0.72rem;
+text-transform: uppercase;
+letter-spacing: 0.1em;
+color: var(--terracotta);
+font-weight: 700;
+}
+.floating-badge-title {
+font-family: var(--font-serif);
+font-size: 1rem;
+color: var(--charcoal);
+margin-top: 0.15rem;
+}
+/* ==========================================================================
+4. OUR HERITAGE ("FROM THE ZAMINDAR'S KITCHEN")
+========================================================================== */
+.heritage {
+padding: clamp(4rem, 7vw, 6rem) 0;
+background-color: var(--bg-parchment-deep);
+position: relative;
+border-top: 1px solid var(--border-organic);
+border-bottom: 1px solid var(--border-organic);
+}
+.heritage-grid {
+display: grid;
+grid-template-columns: 0.9fr 1.1fr;
+gap: clamp(2.5rem, 5vw, 4.5rem);
+align-items: center;
+}
+.heritage-collage {
+position: relative;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 1.1rem;
+align-items: start;
+}
+.collage-card {
+border-radius: 28px 12px 28px 12px;
+overflow: hidden;
+border: 4px solid var(--surface-card);
+box-shadow: var(--shadow-card);
+background: var(--bg-parchment);
+}
+.collage-card:nth-child(2) {
+margin-top: 2.4rem;
+border-radius: 12px 28px 12px 28px;
+}
+.collage-card img {
+width: 100%;
+aspect-ratio: 3 / 3.8;
+object-fit: cover;
+}
+.heritage-text h2 {
+font-size: clamp(2rem, 3.6vw, 2.85rem);
+margin-bottom: 1.2rem;
+}
+.heritage-text p {
+color: var(--charcoal-muted);
+margin-bottom: 1.15rem;
+font-size: 1.02rem;
+}
+.pillars-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 1rem;
+margin-top: 2rem;
+}
+.pillar-box {
+background: var(--surface-card);
+padding: 1.1rem;
+border-radius: 18px 8px 18px 8px;
+border: 1px solid var(--border-organic);
+}
+.pillar-box h4 {
+font-size: 1.02rem;
+color: var(--banana-leaf);
+margin-bottom: 0.3rem;
+}
+.pillar-box p {
+font-size: 0.86rem;
+margin-bottom: 0;
+line-height: 1.45;
+}
+/* ==========================================================================
+5. INTERACTIVE MENU SHOWCASE
+========================================================================== */
+.menu-section {
+padding: clamp(4.5rem, 8vw, 7rem) 0;
+}
+.section-header {
+text-align: center;
+max-width: 640px;
+margin: 0 auto 2.5rem;
+}
+.section-header h2 {
+font-size: clamp(2.1rem, 3.8vw, 3rem);
+margin-bottom: 0.75rem;
+}
+.section-header p {
+color: var(--charcoal-muted);
+}
+/* Filter Tabs */
+.filter-bar {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 0.75rem;
+margin-bottom: 3rem;
+}
+.filter-btn {
+background: var(--surface-card);
+color: var(--charcoal-muted);
+border: 1px solid var(--border-organic);
+padding: 0.65rem 1.35rem;
+border-radius: var(--radius-pill);
+font-family: var(--font-sans);
+font-size: 0.9rem;
+font-weight: 600;
+cursor: pointer;
+transition: var(--transition-smooth);
+}
+.filter-btn:hover {
+border-color: var(--terracotta);
+color: var(--charcoal);
+}
+.filter-btn.active {
+background: var(--banana-leaf);
+color: #FFFDF9;
+border-color: var(--banana-leaf);
+box-shadow: 0 8px 18px -6px rgba(58, 90, 64, 0.4);
+}
+/* Menu Cards Grid */
+.menu-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+gap: 1.75rem;
+}
+.menu-card {
+background: var(--surface-card);
+border-radius: var(--radius-card);
+overflow: hidden;
+border: 1px solid var(--border-organic);
+box-shadow: var(--shadow-card);
+display: flex;
+flex-direction: column;
+transition: var(--transition-smooth);
+animation: fadeUp 0.45s ease forwards;
+}
+.menu-card:hover {
+transform: translateY(-6px);
+box-shadow: var(--shadow-warm);
+}
+.menu-card.hidden {
+display: none;
+}
+@keyframes fadeUp {
+from {
+opacity: 0;
+transform: translateY(14px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+.menu-card-media {
+position: relative;
+aspect-ratio: 16 / 11;
+overflow: hidden;
+background-color: var(--bg-parchment-deep);
+}
+.menu-card-media img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform 0.5s ease;
+}
+.menu-card:hover .menu-card-media img {
+transform: scale(1.06);
+}
+.diet-badge {
+position: absolute;
+top: 12px;
+left: 12px;
+background: rgba(255, 253, 249, 0.94);
+backdrop-filter: blur(6px);
+padding: 0.3rem 0.7rem;
+border-radius: var(--radius-pill);
+font-size: 0.74rem;
+font-weight: 700;
+display: inline-flex;
+align-items: center;
+gap: 0.4rem;
+box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+.diet-dot {
+width: 9px;
+height: 9px;
+border-radius: 50%;
+}
+.diet-dot.veg {
+background-color: var(--banana-leaf);
+}
+.diet-dot.nonveg {
+background-color: var(--terracotta);
+}
+.menu-card-body {
+padding: 1.4rem 1.5rem 1.5rem;
+display: flex;
+flex-direction: column;
+flex-grow: 1;
+}
+.menu-card-top {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+gap: 0.75rem;
+margin-bottom: 0.55rem;
+}
+.menu-card-title {
+font-size: 1.22rem;
+color: var(--charcoal);
+}
+.menu-card-price {
+font-family: var(--font-serif);
+font-weight: 700;
+font-size: 1.15rem;
+color: var(--terracotta);
+white-space: nowrap;
+}
+.menu-card-desc {
+font-size: 0.92rem;
+color: var(--charcoal-muted);
+margin-bottom: 1.25rem;
+flex-grow: 1;
+}
+.menu-card-meta {
+display: flex;
+align-items: center;
+justify-content: space-between;
+padding-top: 0.9rem;
+border-top: 1px dashed var(--border-organic);
+font-size: 0.8rem;
+color: var(--charcoal-muted);
+}
+.spice-meter {
+display: inline-flex;
+align-items: center;
+gap: 0.35rem;
+font-weight: 600;
+color: var(--charcoal);
+}
+.pairing-tag {
+background: var(--turmeric-soft);
+color: #8A5D0B;
+padding: 0.22rem 0.65rem;
+border-radius: var(--radius-pill);
+font-weight: 600;
+}
+/* ==========================================================================
+6. VISUAL GALLERY STRIP (STAGGERED ORGANIC GRID)
+========================================================================== */
+.gallery-section {
+padding: clamp(4rem, 7vw, 6rem) 0;
+background-color: var(--bg-parchment-deep);
+border-top: 1px solid var(--border-organic);
+}
+.gallery-grid {
+display: grid;
+grid-template-columns: repeat(12, 1fr);
+gap: 1.25rem;
+align-items: stretch;
+}
+.gallery-item {
+position: relative;
+border-radius: 26px 12px 26px 12px;
+overflow: hidden;
+min-height: 260px;
+border: 4px solid var(--surface-card);
+box-shadow: var(--shadow-card);
+background: var(--bg-parchment);
+}
+.gallery-item:nth-child(1) {
+grid-column: span 5;
+min-height: 360px;
+}
+.gallery-item:nth-child(2) {
+grid-column: span 4;
+border-radius: 12px 28px 12px 28px;
+}
+.gallery-item:nth-child(3) {
+grid-column: span 3;
+}
+.gallery-item:nth-child(4) {
+grid-column: span 4;
+}
+.gallery-item:nth-child(5) {
+grid-column: span 8;
+border-radius: 14px 30px 14px 30px;
+}
+.gallery-item img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform 0.6s ease;
+}
+.gallery-item:hover img {
+transform: scale(1.05);
+}
+.gallery-caption {
+position: absolute;
+inset: auto 0 0 0;
+padding: 1.5rem 1.25rem 1rem;
+background: linear-gradient(to top, rgba(43, 38, 35, 0.85), transparent);
+color: #FFFDF9;
+font-family: var(--font-serif);
+font-size: 1.05rem;
+}
+/* ==========================================================================
+7. FOOTER & VISIT US
+========================================================================== */
+footer {
+background-color: var(--charcoal);
+color: #EAE2D7;
+padding: clamp(4rem, 7vw, 5.5rem) 0 2rem;
+}
+.footer-grid {
+display: grid;
+grid-template-columns: 1.2fr 0.9fr 1fr;
+gap: 3rem;
+padding-bottom: 3rem;
+border-bottom: 1px solid rgba(255, 253, 249, 0.12);
+}
+.footer-brand h3 {
+color: #FFFDF9;
+font-size: 1.9rem;
+margin-bottom: 0.75rem;
+}
+.footer-brand p {
+color: #C7BDB2;
+max-width: 38ch;
+margin-bottom: 1.5rem;
+font-size: 0.95rem;
+}
+.footer-col h4 {
+color: var(--turmeric);
+font-family: var(--font-sans);
+font-size: 0.82rem;
+text-transform: uppercase;
+letter-spacing: 0.14em;
+margin-bottom: 1.1rem;
+}
+.footer-list {
+list-style: none;
+display: flex;
+flex-direction: column;
+gap: 0.75rem;
+font-size: 0.95rem;
+color: #DDD4C9;
+}
+.whatsapp-btn {
+display: inline-flex;
+align-items: center;
+gap: 0.6rem;
+background-color: var(--banana-leaf);
+color: #FFFDF9;
+padding: 0.8rem 1.4rem;
+border-radius: 22px 10px 22px 10px;
+font-weight: 600;
+font-size: 0.92rem;
+transition: var(--transition-smooth);
+}
+.whatsapp-btn:hover {
+background-color: #476E4E;
+transform: translateY(-2px);
+}
+.footer-bottom {
+padding-top: 1.75rem;
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+gap: 1rem;
+font-size: 0.85rem;
+color: #A69C91;
+}
+/* ==========================================================================
+8. RESPONSIVE BREAKPOINTS
+========================================================================== */
+@media (max-width: 960px) {
+.hero-grid,
+.heritage-grid {
+grid-template-columns: 1fr;
+}
+.hero-visual {
+order: -1;
+}
+.hero-image-frame {
+max-width: 420px;
+}
+.floating-badge {
+left: 8px;
+}
+.pillars-grid {
+grid-template-columns: 1fr;
+}
+.gallery-item:nth-child(n) {
+grid-column: span 6;
+min-height: 240px;
+}
+.footer-grid {
+grid-template-columns: 1fr 1fr;
+}
+}
+@media (max-width: 720px) {
+.nav-links {
+display: none;
+position: absolute;
+top: 100%;
+left: 0;
+right: 0;
+background: var(--bg-parchment);
+flex-direction: column;
+padding: 1.5rem;
+gap: 1.2rem;
+border-bottom: 1px solid var(--border-organic);
+box-shadow: var(--shadow-warm);
+}
+.nav-links.open {
+display: flex;
+}
+.mobile-menu-btn {
+display: inline-flex;
+}
+.nav-cta-desktop {
+display: none;
+}
+.gallery-item:nth-child(n) {
+grid-column: span 12;
+}
+.footer-grid {
+grid-template-columns: 1fr;
+gap: 2rem;
+}
+}
+
+
+Mana Zamindar's
+Bagara & Heirloom Curries
+• Our Story
+• The Menu
+• The Feast
+• Visit Us
+Reserve / Order
+☰
+
+
+Telangana Kitchen Tradition
+Fragrant Bagara Rice, Slow-Simmered Curries.
+At Mana Zamindar's, every meal begins with aged sona masoori grains tempered in pure ghee, whole bay leaves, and star anise—ladled alongside rich, slow-braised Telangana meat and garden-fresh vegetarian gravies.
+Explore the Menu
+Read Our Story
+Whole-Spice Tempered
+Stone-ground masalas roasted daily
+
+
+Veg & Non-Veg Feasts
+Crafted for balanced family dining
+
+
+House Signature
+Zamindar's Mutton Curry & Bagara
+
+
+Our Heritage
+From the Zamindar's Kitchen
+In old Telangana households, Bagara Annam was never a side dish—it was the quiet centerpiece of celebratory afternoons. Light enough to let bold curries shine, yet deeply fragrant with caramelized onions, mint, and whole garam masala.
+We cook in heavy-bottomed vessels over gentle heat so spices bloom without bitterness. Whether you prefer tender country chicken, bone-in mutton, or roasted stuffed brinjals simmered in sesame-peanut gravy, every plate arrives warm and unhurried.
+Slow-Dum Vessels
+Sealed pots lock in the aroma of ghee, shahi jeera, and fresh pudina.
+Heirloom Gravies
+Roasted poppy seeds, coconut, and peanuts ground fresh each morning.
+Warm Hospitality
+Generous portions meant to be shared around one table.
+Curated Fare
+Bagara Rice & Signature Curries
+Filter between our complete Bagara meal combos, hearty non-vegetarian gravies, and traditional vegetarian classics.
+All Dishes
+Signature Bagara Combos
+Non-Veg Curries
+Veg Curries
+Non-Veg
+
+
+
+
+Zamindar's Mutton Bagara Feast
+₹380
+Ghee-tempered Bagara rice paired with bone-in Telangana mutton slow-braised in roasted coriander, black pepper, and caramelized onion gravy.
+Spice: Medium-Hot
+Includes Raita & Dalcha
+
+
+Pure Veg
+
+
+
+
+Gutti Vankaya & Bagara Thali
+₹260
+Baby purple brinjals stuffed with roasted sesame, peanuts, and tamarind masala, served over steaming aromatic Bagara rice.
+Spice: Balanced
+Includes Mirchi Ka Salan
+
+
+Non-Veg
+
+
+
+
+Natu Kodi Pulusu
+₹340
+Rustic country chicken simmered in a fiery Guntur chilli, freshly grated coconut, and curry leaf broth built to soak into Bagara rice.
+Spice: Fiery
+Best with Bagara
+
+
+Pure Veg
+
+
+
+
+Paneer Kurma Nizami
+₹270
+Soft cottage cheese cubes folded into a velvety cashew, poppy seed, and green cardamom gravy finished with a touch of saffron.
+Spice: Mild & Rich
+Best with Bagara
+
+
+Non-Veg
+
+
+
+
+Telangana Kodi Kura & Bagara
+₹310
+Homestyle chicken curry infused with stone-flower (dagad phool), ginger-garlic paste, and fresh coriander alongside warm Bagara rice.
+Spice: Medium
+Includes Onion Raita
+
+
+Pure Veg
+
+
+
+
+Kaddu Ka Dalcha
+₹210
+Tangy chana dal slow-cooked with tender bottle gourd, raw mango, tamarind pulp, and aromatic whole spices—the classic companion to Bagara.
+Spice: Mild & Tangy
+Classic Companion
+
+
+
+
+The Feast
+Textures of Tradition
+Fluffy long-grain rice, brass ladles, roasted spices, and slow-simmered gravies served fresh from our kitchen.
+Aromatic Bagara Rice tempered in pure cow ghee
+Slow-braised Zamindar Mutton Gravy
+Heirloom Lunch Spread
+Daily Roasted Whole Spices
+Vegetarian curries, mirchi ka salan, and cooling raita
+
+
+
+Mana Zamindar's
+Celebrating the warmth of Telangana's Bagara rice and slow-cooked curry heritage. Come hungry, dine unhurried, and leave like family.
+Order / Reserve on WhatsApp
+
+Kitchen Hours
+• Lunch Feast: 12:00 PM – 3:45 PM
+• Dinner Service: 7:00 PM – 11:00 PM
+• Open all 7 days of the week
+• Family & Bulk Catering Available
+Find Us
+• Plot 42, Heritage Lane, Jubilee Hills / Madhapur Road, Hyderabad, Telangana
+• Phone: +91 98765 43210
+• Email:namaste@manazamindars.in
+© 2026 Mana Zamindar's. Crafted with warmth & whole spices.
+Vegetarian & Non-Vegetarian Kitchens
+
+
+document.addEventListener('DOMContentLoaded', () => {
+// 1. Mobile Navigation Toggle
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const navLinks = document.getElementById('navLinks');
+mobileMenuBtn.addEventListener('click', () => {
+navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(link => {
+link.addEventListener('click', () => {
+navLinks.classList.remove('open');
+});
+});
+// 2. Interactive Menu Filtering
+const filterButtons = document.querySelectorAll('.filter-btn');
+const menuCards = document.querySelectorAll('.menu-card');
+filterButtons.forEach(button => {
+button.addEventListener('click', () => {
+// Update active tab styling
+filterButtons.forEach(btn => btn.classList.remove('active'));
+button.classList.add('active');
+const filterValue = button.getAttribute('data-filter');
+menuCards.forEach(card => {
+const categories = card.getAttribute('data-category').split(' ');
+if (filterValue === 'all' || categories.includes(filterValue)) {
+card.classList.remove('hidden');
+// Re-trigger subtle entrance animation
+card.style.animation = 'none';
+card.offsetHeight;
+card.style.animation = null;
+} else {
+card.classList.add('hidden');
+}
+});
+});
+});
+});
