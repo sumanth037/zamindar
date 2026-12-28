@@ -3,18 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mana Zamindar's | Heirloom Bagara Rice & Heritage Curries</title>
+  <title>Mana Zamindar's | Heirloom Bagara Rice &amp; Heritage Curries</title>
   <meta name="description" content="Slow-cooked Telangana Bagara rice paired with heirloom vegetarian and non-vegetarian curries at Mana Zamindar's." />
-
-  <!-- Google Fonts: Fraunces (Warm Expressive Serif) & Plus Jakarta Sans (Clean Humanist Sans) -->
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
-
   <style>
-    /* ==========================================================================
-       1. DESIGN TOKENS & ORGANIC TEXTURE SYSTEM
-       ========================================================================== */
     :root {
       --bg-parchment: #FAF6F0;
       --bg-parchment-deep: #F2EAE0;
@@ -24,21 +15,20 @@
       --turmeric: #D99B26;
       --turmeric-soft: rgba(217, 155, 38, 0.16);
       --banana-leaf: #3A5A40;
-      --banana-leaf-soft: rgba(58, 90, 64, 0.12);
       --charcoal: #2B2623;
       --charcoal-muted: #5C534C;
       --border-organic: rgba(43, 38, 35, 0.12);
 
-      --font-serif: 'Fraunces', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: Georgia, 'Times New Roman', serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
       --radius-blob-1: 58% 42% 48% 52% / 46% 54% 46% 54%;
       --radius-blob-2: 42% 58% 53% 47% / 55% 44% 56% 45%;
       --radius-card: 26px 14px 28px 16px;
       --radius-pill: 999px;
 
-      --shadow-warm: 0 18px 40px -15px rgba(43, 38, 35, 0.12);
-      --shadow-card: 0 10px 28px -10px rgba(43, 38, 35, 0.08);
+      --shadow-warm: 0 18px 40px -15px rgba(43, 38, 35, 0.14);
+      --shadow-card: 0 10px 28px -10px rgba(43, 38, 35, 0.09);
       --transition-smooth: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
@@ -60,17 +50,9 @@
       line-height: 1.65;
       overflow-x: hidden;
       position: relative;
-    }
-
-    /* Subtle Handcrafted Paper Grain Overlay */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 9999;
-      opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(217, 155, 38, 0.07) 0%, transparent 42%),
+        radial-gradient(circle at 88% 74%, rgba(184, 80, 66, 0.06) 0%, transparent 45%);
     }
 
     h1, h2, h3, h4 {
@@ -78,11 +60,6 @@
       font-weight: 700;
       line-height: 1.18;
       color: var(--charcoal);
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
     }
 
     a {
@@ -115,18 +92,14 @@
       border-radius: 2px;
     }
 
-    /* ==========================================================================
-       2. STICKY GLASSMORPHIC HEADER
-       ========================================================================== */
     header {
       position: sticky;
       top: 0;
       z-index: 1000;
-      background: rgba(250, 246, 240, 0.84);
+      background: rgba(250, 246, 240, 0.9);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-organic);
-      transition: var(--transition-smooth);
     }
 
     .nav-wrapper {
@@ -247,26 +220,10 @@
       cursor: pointer;
     }
 
-    /* ==========================================================================
-       3. HERO SECTION (ORGANIC ASYMMETRIC SPLIT)
-       ========================================================================== */
     .hero {
       position: relative;
       padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(4rem, 8vw, 6.5rem);
       overflow: hidden;
-    }
-
-    /* Soft Organic Ambient Blobs */
-    .hero::after {
-      content: "";
-      position: absolute;
-      top: -10%;
-      right: -8%;
-      width: 480px;
-      height: 480px;
-      background: radial-gradient(circle, rgba(217, 155, 38, 0.14) 0%, rgba(250, 246, 240, 0) 70%);
-      border-radius: 50%;
-      z-index: -1;
     }
 
     .hero-grid {
@@ -277,7 +234,7 @@
     }
 
     .hero-content h1 {
-      font-size: clamp(2.45rem, 4.8vw, 3.85rem);
+      font-size: clamp(2.4rem, 4.8vw, 3.8rem);
       letter-spacing: -0.025em;
       margin-bottom: 1.25rem;
     }
@@ -285,7 +242,7 @@
     .hero-content h1 span {
       color: var(--terracotta);
       font-style: italic;
-      font-weight: 500;
+      font-weight: 400;
     }
 
     .hero-lead {
@@ -323,7 +280,6 @@
       color: var(--charcoal-muted);
     }
 
-    /* Organic Framed Hero Showcase */
     .hero-visual {
       position: relative;
       display: flex;
@@ -346,7 +302,7 @@
       z-index: 1;
       width: 100%;
       max-width: 490px;
-      aspect-ratio: 4 / 4.3;
+      aspect-ratio: 4 / 4.2;
       border-radius: var(--radius-blob-1);
       overflow: hidden;
       border: 6px solid var(--surface-card);
@@ -354,15 +310,10 @@
       background-color: var(--bg-parchment-deep);
     }
 
-    .hero-image-frame img {
+    .hero-image-frame svg {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      transition: transform 0.7s ease;
-    }
-
-    .hero-image-frame:hover img {
-      transform: scale(1.04);
+      display: block;
     }
 
     .floating-badge {
@@ -375,634 +326,1007 @@
       border-radius: 22px 10px 22px 10px;
       box-shadow: var(--shadow-warm);
       border: 1px solid var(--border-organic);
-      max-width: 230px;
+      max-width: 245px;
     }
 
-.floating-badge-label {
-font-size: 0.72rem;
-text-transform: uppercase;
-letter-spacing: 0.1em;
-color: var(--terracotta);
-font-weight: 700;
-}
-.floating-badge-title {
-font-family: var(--font-serif);
-font-size: 1rem;
-color: var(--charcoal);
-margin-top: 0.15rem;
-}
-/* ==========================================================================
-4. OUR HERITAGE ("FROM THE ZAMINDAR'S KITCHEN")
-========================================================================== */
-.heritage {
-padding: clamp(4rem, 7vw, 6rem) 0;
-background-color: var(--bg-parchment-deep);
-position: relative;
-border-top: 1px solid var(--border-organic);
-border-bottom: 1px solid var(--border-organic);
-}
-.heritage-grid {
-display: grid;
-grid-template-columns: 0.9fr 1.1fr;
-gap: clamp(2.5rem, 5vw, 4.5rem);
-align-items: center;
-}
-.heritage-collage {
-position: relative;
-display: grid;
-grid-template-columns: 1fr 1fr;
-gap: 1.1rem;
-align-items: start;
-}
-.collage-card {
-border-radius: 28px 12px 28px 12px;
-overflow: hidden;
-border: 4px solid var(--surface-card);
-box-shadow: var(--shadow-card);
-background: var(--bg-parchment);
-}
-.collage-card:nth-child(2) {
-margin-top: 2.4rem;
-border-radius: 12px 28px 12px 28px;
-}
-.collage-card img {
-width: 100%;
-aspect-ratio: 3 / 3.8;
-object-fit: cover;
-}
-.heritage-text h2 {
-font-size: clamp(2rem, 3.6vw, 2.85rem);
-margin-bottom: 1.2rem;
-}
-.heritage-text p {
-color: var(--charcoal-muted);
-margin-bottom: 1.15rem;
-font-size: 1.02rem;
-}
-.pillars-grid {
-display: grid;
-grid-template-columns: repeat(3, 1fr);
-gap: 1rem;
-margin-top: 2rem;
-}
-.pillar-box {
-background: var(--surface-card);
-padding: 1.1rem;
-border-radius: 18px 8px 18px 8px;
-border: 1px solid var(--border-organic);
-}
-.pillar-box h4 {
-font-size: 1.02rem;
-color: var(--banana-leaf);
-margin-bottom: 0.3rem;
-}
-.pillar-box p {
-font-size: 0.86rem;
-margin-bottom: 0;
-line-height: 1.45;
-}
-/* ==========================================================================
-5. INTERACTIVE MENU SHOWCASE
-========================================================================== */
-.menu-section {
-padding: clamp(4.5rem, 8vw, 7rem) 0;
-}
-.section-header {
-text-align: center;
-max-width: 640px;
-margin: 0 auto 2.5rem;
-}
-.section-header h2 {
-font-size: clamp(2.1rem, 3.8vw, 3rem);
-margin-bottom: 0.75rem;
-}
-.section-header p {
-color: var(--charcoal-muted);
-}
-/* Filter Tabs */
-.filter-bar {
-display: flex;
-flex-wrap: wrap;
-justify-content: center;
-gap: 0.75rem;
-margin-bottom: 3rem;
-}
-.filter-btn {
-background: var(--surface-card);
-color: var(--charcoal-muted);
-border: 1px solid var(--border-organic);
-padding: 0.65rem 1.35rem;
-border-radius: var(--radius-pill);
-font-family: var(--font-sans);
-font-size: 0.9rem;
-font-weight: 600;
-cursor: pointer;
-transition: var(--transition-smooth);
-}
-.filter-btn:hover {
-border-color: var(--terracotta);
-color: var(--charcoal);
-}
-.filter-btn.active {
-background: var(--banana-leaf);
-color: #FFFDF9;
-border-color: var(--banana-leaf);
-box-shadow: 0 8px 18px -6px rgba(58, 90, 64, 0.4);
-}
-/* Menu Cards Grid */
-.menu-grid {
-display: grid;
-grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-gap: 1.75rem;
-}
-.menu-card {
-background: var(--surface-card);
-border-radius: var(--radius-card);
-overflow: hidden;
-border: 1px solid var(--border-organic);
-box-shadow: var(--shadow-card);
-display: flex;
-flex-direction: column;
-transition: var(--transition-smooth);
-animation: fadeUp 0.45s ease forwards;
-}
-.menu-card:hover {
-transform: translateY(-6px);
-box-shadow: var(--shadow-warm);
-}
-.menu-card.hidden {
-display: none;
-}
-@keyframes fadeUp {
-from {
-opacity: 0;
-transform: translateY(14px);
-}
-to {
-opacity: 1;
-transform: translateY(0);
-}
-}
-.menu-card-media {
-position: relative;
-aspect-ratio: 16 / 11;
-overflow: hidden;
-background-color: var(--bg-parchment-deep);
-}
-.menu-card-media img {
-width: 100%;
-height: 100%;
-object-fit: cover;
-transition: transform 0.5s ease;
-}
-.menu-card:hover .menu-card-media img {
-transform: scale(1.06);
-}
-.diet-badge {
-position: absolute;
-top: 12px;
-left: 12px;
-background: rgba(255, 253, 249, 0.94);
-backdrop-filter: blur(6px);
-padding: 0.3rem 0.7rem;
-border-radius: var(--radius-pill);
-font-size: 0.74rem;
-font-weight: 700;
-display: inline-flex;
-align-items: center;
-gap: 0.4rem;
-box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-}
-.diet-dot {
-width: 9px;
-height: 9px;
-border-radius: 50%;
-}
-.diet-dot.veg {
-background-color: var(--banana-leaf);
-}
-.diet-dot.nonveg {
-background-color: var(--terracotta);
-}
-.menu-card-body {
-padding: 1.4rem 1.5rem 1.5rem;
-display: flex;
-flex-direction: column;
-flex-grow: 1;
-}
-.menu-card-top {
-display: flex;
-justify-content: space-between;
-align-items: flex-start;
-gap: 0.75rem;
-margin-bottom: 0.55rem;
-}
-.menu-card-title {
-font-size: 1.22rem;
-color: var(--charcoal);
-}
-.menu-card-price {
-font-family: var(--font-serif);
-font-weight: 700;
-font-size: 1.15rem;
-color: var(--terracotta);
-white-space: nowrap;
-}
-.menu-card-desc {
-font-size: 0.92rem;
-color: var(--charcoal-muted);
-margin-bottom: 1.25rem;
-flex-grow: 1;
-}
-.menu-card-meta {
-display: flex;
-align-items: center;
-justify-content: space-between;
-padding-top: 0.9rem;
-border-top: 1px dashed var(--border-organic);
-font-size: 0.8rem;
-color: var(--charcoal-muted);
-}
-.spice-meter {
-display: inline-flex;
-align-items: center;
-gap: 0.35rem;
-font-weight: 600;
-color: var(--charcoal);
-}
-.pairing-tag {
-background: var(--turmeric-soft);
-color: #8A5D0B;
-padding: 0.22rem 0.65rem;
-border-radius: var(--radius-pill);
-font-weight: 600;
-}
-/* ==========================================================================
-6. VISUAL GALLERY STRIP (STAGGERED ORGANIC GRID)
-========================================================================== */
-.gallery-section {
-padding: clamp(4rem, 7vw, 6rem) 0;
-background-color: var(--bg-parchment-deep);
-border-top: 1px solid var(--border-organic);
-}
-.gallery-grid {
-display: grid;
-grid-template-columns: repeat(12, 1fr);
-gap: 1.25rem;
-align-items: stretch;
-}
-.gallery-item {
-position: relative;
-border-radius: 26px 12px 26px 12px;
-overflow: hidden;
-min-height: 260px;
-border: 4px solid var(--surface-card);
-box-shadow: var(--shadow-card);
-background: var(--bg-parchment);
-}
-.gallery-item:nth-child(1) {
-grid-column: span 5;
-min-height: 360px;
-}
-.gallery-item:nth-child(2) {
-grid-column: span 4;
-border-radius: 12px 28px 12px 28px;
-}
-.gallery-item:nth-child(3) {
-grid-column: span 3;
-}
-.gallery-item:nth-child(4) {
-grid-column: span 4;
-}
-.gallery-item:nth-child(5) {
-grid-column: span 8;
-border-radius: 14px 30px 14px 30px;
-}
-.gallery-item img {
-width: 100%;
-height: 100%;
-object-fit: cover;
-transition: transform 0.6s ease;
-}
-.gallery-item:hover img {
-transform: scale(1.05);
-}
-.gallery-caption {
-position: absolute;
-inset: auto 0 0 0;
-padding: 1.5rem 1.25rem 1rem;
-background: linear-gradient(to top, rgba(43, 38, 35, 0.85), transparent);
-color: #FFFDF9;
-font-family: var(--font-serif);
-font-size: 1.05rem;
-}
-/* ==========================================================================
-7. FOOTER & VISIT US
-========================================================================== */
-footer {
-background-color: var(--charcoal);
-color: #EAE2D7;
-padding: clamp(4rem, 7vw, 5.5rem) 0 2rem;
-}
-.footer-grid {
-display: grid;
-grid-template-columns: 1.2fr 0.9fr 1fr;
-gap: 3rem;
-padding-bottom: 3rem;
-border-bottom: 1px solid rgba(255, 253, 249, 0.12);
-}
-.footer-brand h3 {
-color: #FFFDF9;
-font-size: 1.9rem;
-margin-bottom: 0.75rem;
-}
-.footer-brand p {
-color: #C7BDB2;
-max-width: 38ch;
-margin-bottom: 1.5rem;
-font-size: 0.95rem;
-}
-.footer-col h4 {
-color: var(--turmeric);
-font-family: var(--font-sans);
-font-size: 0.82rem;
-text-transform: uppercase;
-letter-spacing: 0.14em;
-margin-bottom: 1.1rem;
-}
-.footer-list {
-list-style: none;
-display: flex;
-flex-direction: column;
-gap: 0.75rem;
-font-size: 0.95rem;
-color: #DDD4C9;
-}
-.whatsapp-btn {
-display: inline-flex;
-align-items: center;
-gap: 0.6rem;
-background-color: var(--banana-leaf);
-color: #FFFDF9;
-padding: 0.8rem 1.4rem;
-border-radius: 22px 10px 22px 10px;
-font-weight: 600;
-font-size: 0.92rem;
-transition: var(--transition-smooth);
-}
-.whatsapp-btn:hover {
-background-color: #476E4E;
-transform: translateY(-2px);
-}
-.footer-bottom {
-padding-top: 1.75rem;
-display: flex;
-flex-wrap: wrap;
-justify-content: space-between;
-gap: 1rem;
-font-size: 0.85rem;
-color: #A69C91;
-}
-/* ==========================================================================
-8. RESPONSIVE BREAKPOINTS
-========================================================================== */
-@media (max-width: 960px) {
-.hero-grid,
-.heritage-grid {
-grid-template-columns: 1fr;
-}
-.hero-visual {
-order: -1;
-}
-.hero-image-frame {
-max-width: 420px;
-}
-.floating-badge {
-left: 8px;
-}
-.pillars-grid {
-grid-template-columns: 1fr;
-}
-.gallery-item:nth-child(n) {
-grid-column: span 6;
-min-height: 240px;
-}
-.footer-grid {
-grid-template-columns: 1fr 1fr;
-}
-}
-@media (max-width: 720px) {
-.nav-links {
-display: none;
-position: absolute;
-top: 100%;
-left: 0;
-right: 0;
-background: var(--bg-parchment);
-flex-direction: column;
-padding: 1.5rem;
-gap: 1.2rem;
-border-bottom: 1px solid var(--border-organic);
-box-shadow: var(--shadow-warm);
-}
-.nav-links.open {
-display: flex;
-}
-.mobile-menu-btn {
-display: inline-flex;
-}
-.nav-cta-desktop {
-display: none;
-}
-.gallery-item:nth-child(n) {
-grid-column: span 12;
-}
-.footer-grid {
-grid-template-columns: 1fr;
-gap: 2rem;
-}
-}
+    .floating-badge-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--terracotta);
+      font-weight: 700;
+    }
 
+    .floating-badge-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      color: var(--charcoal);
+      margin-top: 0.15rem;
+    }
 
-Mana Zamindar's
-Bagara & Heirloom Curries
-• Our Story
-• The Menu
-• The Feast
-• Visit Us
-Reserve / Order
-☰
+    .heritage {
+      padding: clamp(4rem, 7vw, 6rem) 0;
+      background-color: var(--bg-parchment-deep);
+      position: relative;
+      border-top: 1px solid var(--border-organic);
+      border-bottom: 1px solid var(--border-organic);
+    }
 
+    .heritage-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+      align-items: center;
+    }
 
-Telangana Kitchen Tradition
-Fragrant Bagara Rice, Slow-Simmered Curries.
-At Mana Zamindar's, every meal begins with aged sona masoori grains tempered in pure ghee, whole bay leaves, and star anise—ladled alongside rich, slow-braised Telangana meat and garden-fresh vegetarian gravies.
-Explore the Menu
-Read Our Story
-Whole-Spice Tempered
-Stone-ground masalas roasted daily
+    .heritage-collage {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+      align-items: start;
+    }
 
+    .collage-card {
+      border-radius: 28px 12px 28px 12px;
+      overflow: hidden;
+      border: 4px solid var(--surface-card);
+      box-shadow: var(--shadow-card);
+      background: var(--bg-parchment);
+    }
 
-Veg & Non-Veg Feasts
-Crafted for balanced family dining
+    .collage-card:nth-child(2) {
+      margin-top: 2.4rem;
+      border-radius: 12px 28px 12px 28px;
+    }
 
+    .collage-card svg {
+      width: 100%;
+      aspect-ratio: 3 / 3.6;
+      display: block;
+    }
 
-House Signature
-Zamindar's Mutton Curry & Bagara
+    .heritage-text h2 {
+      font-size: clamp(2rem, 3.6vw, 2.85rem);
+      margin-bottom: 1.2rem;
+    }
 
+    .heritage-text p {
+      color: var(--charcoal-muted);
+      margin-bottom: 1.15rem;
+      font-size: 1.02rem;
+    }
 
-Our Heritage
-From the Zamindar's Kitchen
-In old Telangana households, Bagara Annam was never a side dish—it was the quiet centerpiece of celebratory afternoons. Light enough to let bold curries shine, yet deeply fragrant with caramelized onions, mint, and whole garam masala.
-We cook in heavy-bottomed vessels over gentle heat so spices bloom without bitterness. Whether you prefer tender country chicken, bone-in mutton, or roasted stuffed brinjals simmered in sesame-peanut gravy, every plate arrives warm and unhurried.
-Slow-Dum Vessels
-Sealed pots lock in the aroma of ghee, shahi jeera, and fresh pudina.
-Heirloom Gravies
-Roasted poppy seeds, coconut, and peanuts ground fresh each morning.
-Warm Hospitality
-Generous portions meant to be shared around one table.
-Curated Fare
-Bagara Rice & Signature Curries
-Filter between our complete Bagara meal combos, hearty non-vegetarian gravies, and traditional vegetarian classics.
-All Dishes
-Signature Bagara Combos
-Non-Veg Curries
-Veg Curries
-Non-Veg
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
 
+    .pillar-box {
+      background: var(--surface-card);
+      padding: 1.1rem;
+      border-radius: 18px 8px 18px 8px;
+      border: 1px solid var(--border-organic);
+    }
 
+    .pillar-box h4 {
+      font-size: 1.02rem;
+      color: var(--banana-leaf);
+      margin-bottom: 0.3rem;
+    }
 
+    .pillar-box p {
+      font-size: 0.86rem;
+      margin-bottom: 0;
+      line-height: 1.45;
+    }
 
-Zamindar's Mutton Bagara Feast
-₹380
-Ghee-tempered Bagara rice paired with bone-in Telangana mutton slow-braised in roasted coriander, black pepper, and caramelized onion gravy.
-Spice: Medium-Hot
-Includes Raita & Dalcha
+    .menu-section {
+      padding: clamp(4.5rem, 8vw, 7rem) 0;
+    }
 
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 2.5rem;
+    }
 
-Pure Veg
+    .section-header h2 {
+      font-size: clamp(2.1rem, 3.8vw, 3rem);
+      margin-bottom: 0.75rem;
+    }
 
+    .section-header p {
+      color: var(--charcoal-muted);
+    }
 
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 3rem;
+    }
 
+    .filter-btn {
+      background: var(--surface-card);
+      color: var(--charcoal-muted);
+      border: 1px solid var(--border-organic);
+      padding: 0.65rem 1.35rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
 
-Gutti Vankaya & Bagara Thali
-₹260
-Baby purple brinjals stuffed with roasted sesame, peanuts, and tamarind masala, served over steaming aromatic Bagara rice.
-Spice: Balanced
-Includes Mirchi Ka Salan
+    .filter-btn:hover {
+      border-color: var(--terracotta);
+      color: var(--charcoal);
+    }
 
+    .filter-btn.active {
+      background: var(--banana-leaf);
+      color: #FFFDF9;
+      border-color: var(--banana-leaf);
+      box-shadow: 0 8px 18px -6px rgba(58, 90, 64, 0.4);
+    }
 
-Non-Veg
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.75rem;
+    }
 
+    .menu-card {
+      background: var(--surface-card);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      border: 1px solid var(--border-organic);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition-smooth);
+      animation: fadeUp 0.45s ease forwards;
+    }
 
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-warm);
+    }
 
+    .menu-card.hidden {
+      display: none;
+    }
 
-Natu Kodi Pulusu
-₹340
-Rustic country chicken simmered in a fiery Guntur chilli, freshly grated coconut, and curry leaf broth built to soak into Bagara rice.
-Spice: Fiery
-Best with Bagara
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
+    .menu-card-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: var(--bg-parchment-deep);
+    }
 
-Pure Veg
+    .menu-card-media svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
 
+    .diet-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 253, 249, 0.94);
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
 
+    .diet-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
 
+    .diet-dot.veg {
+      background-color: var(--banana-leaf);
+    }
 
-Paneer Kurma Nizami
-₹270
-Soft cottage cheese cubes folded into a velvety cashew, poppy seed, and green cardamom gravy finished with a touch of saffron.
-Spice: Mild & Rich
-Best with Bagara
+    .diet-dot.nonveg {
+      background-color: var(--terracotta);
+    }
 
+    .menu-card-body {
+      padding: 1.4rem 1.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
 
-Non-Veg
+    .menu-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.55rem;
+    }
 
+    .menu-card-title {
+      font-size: 1.22rem;
+      color: var(--charcoal);
+    }
 
+    .menu-card-price {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--terracotta);
+      white-space: nowrap;
+    }
 
+    .menu-card-desc {
+      font-size: 0.92rem;
+      color: var(--charcoal-muted);
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
 
-Telangana Kodi Kura & Bagara
-₹310
-Homestyle chicken curry infused with stone-flower (dagad phool), ginger-garlic paste, and fresh coriander alongside warm Bagara rice.
-Spice: Medium
-Includes Onion Raita
+    .menu-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.9rem;
+      border-top: 1px dashed var(--border-organic);
+      font-size: 0.8rem;
+      color: var(--charcoal-muted);
+    }
 
+    .spice-meter {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
 
-Pure Veg
+    .pairing-tag {
+      background: var(--turmeric-soft);
+      color: #8A5D0B;
+      padding: 0.22rem 0.65rem;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+    }
 
+    .gallery-section {
+      padding: clamp(4rem, 7vw, 6rem) 0;
+      background-color: var(--bg-parchment-deep);
+      border-top: 1px solid var(--border-organic);
+    }
 
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.25rem;
+      align-items: stretch;
+    }
 
+    .gallery-item {
+      position: relative;
+      border-radius: 26px 12px 26px 12px;
+      overflow: hidden;
+      min-height: 250px;
+      border: 4px solid var(--surface-card);
+      box-shadow: var(--shadow-card);
+      background: var(--bg-parchment);
+    }
 
-Kaddu Ka Dalcha
-₹210
-Tangy chana dal slow-cooked with tender bottle gourd, raw mango, tamarind pulp, and aromatic whole spices—the classic companion to Bagara.
-Spice: Mild & Tangy
-Classic Companion
+    .gallery-item:nth-child(1) {
+      grid-column: span 5;
+      min-height: 340px;
+    }
 
+    .gallery-item:nth-child(2) {
+      grid-column: span 4;
+      border-radius: 12px 28px 12px 28px;
+    }
 
+    .gallery-item:nth-child(3) {
+      grid-column: span 3;
+    }
 
+    .gallery-item:nth-child(4) {
+      grid-column: span 4;
+    }
 
-The Feast
-Textures of Tradition
-Fluffy long-grain rice, brass ladles, roasted spices, and slow-simmered gravies served fresh from our kitchen.
-Aromatic Bagara Rice tempered in pure cow ghee
-Slow-braised Zamindar Mutton Gravy
-Heirloom Lunch Spread
-Daily Roasted Whole Spices
-Vegetarian curries, mirchi ka salan, and cooling raita
+    .gallery-item:nth-child(5) {
+      grid-column: span 8;
+      border-radius: 14px 30px 14px 30px;
+    }
 
+    .gallery-item svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
 
+    .gallery-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 1.5rem 1.25rem 1rem;
+      background: linear-gradient(to top, rgba(43, 38, 35, 0.88), transparent);
+      color: #FFFDF9;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+    }
 
-Mana Zamindar's
-Celebrating the warmth of Telangana's Bagara rice and slow-cooked curry heritage. Come hungry, dine unhurried, and leave like family.
-Order / Reserve on WhatsApp
+    footer {
+      background-color: var(--charcoal);
+      color: #EAE2D7;
+      padding: clamp(4rem, 7vw, 5.5rem) 0 2rem;
+    }
 
-Kitchen Hours
-• Lunch Feast: 12:00 PM – 3:45 PM
-• Dinner Service: 7:00 PM – 11:00 PM
-• Open all 7 days of the week
-• Family & Bulk Catering Available
-Find Us
-• Plot 42, Heritage Lane, Jubilee Hills / Madhapur Road, Hyderabad, Telangana
-• Phone: +91 98765 43210
-• Email:namaste@manazamindars.in
-© 2026 Mana Zamindar's. Crafted with warmth & whole spices.
-Vegetarian & Non-Vegetarian Kitchens
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 1fr;
+      gap: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 253, 249, 0.12);
+    }
 
+    .footer-brand h3 {
+      color: #FFFDF9;
+      font-size: 1.9rem;
+      margin-bottom: 0.75rem;
+    }
 
-document.addEventListener('DOMContentLoaded', () => {
-// 1. Mobile Navigation Toggle
-const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-const navLinks = document.getElementById('navLinks');
-mobileMenuBtn.addEventListener('click', () => {
-navLinks.classList.toggle('open');
-});
-navLinks.querySelectorAll('a').forEach(link => {
-link.addEventListener('click', () => {
-navLinks.classList.remove('open');
-});
-});
-// 2. Interactive Menu Filtering
-const filterButtons = document.querySelectorAll('.filter-btn');
-const menuCards = document.querySelectorAll('.menu-card');
-filterButtons.forEach(button => {
-button.addEventListener('click', () => {
-// Update active tab styling
-filterButtons.forEach(btn => btn.classList.remove('active'));
-button.classList.add('active');
-const filterValue = button.getAttribute('data-filter');
-menuCards.forEach(card => {
-const categories = card.getAttribute('data-category').split(' ');
-if (filterValue === 'all' || categories.includes(filterValue)) {
-card.classList.remove('hidden');
-// Re-trigger subtle entrance animation
-card.style.animation = 'none';
-card.offsetHeight;
-card.style.animation = null;
-} else {
-card.classList.add('hidden');
-}
-});
-});
-});
-});
+    .footer-brand p {
+      color: #C7BDB2;
+      max-width: 38ch;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .footer-col h4 {
+      color: var(--turmeric);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 1.1rem;
+    }
+
+    .footer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+      color: #DDD4C9;
+    }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background-color: var(--banana-leaf);
+      color: #FFFDF9;
+      padding: 0.8rem 1.4rem;
+      border-radius: 22px 10px 22px 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: var(--transition-smooth);
+    }
+
+    .whatsapp-btn:hover {
+      background-color: #476E4E;
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      padding-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: #A69C91;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .heritage-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .hero-image-frame {
+        max-width: 420px;
+      }
+
+      .floating-badge {
+        left: 8px;
+      }
+
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-item:nth-child(n) {
+        grid-column: span 6;
+        min-height: 240px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-parchment);
+        flex-direction: column;
+        padding: 1.5rem;
+        gap: 1.2rem;
+        border-bottom: 1px solid var(--border-organic);
+        box-shadow: var(--shadow-warm);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .nav-cta-desktop {
+        display: none;
+      }
+
+      .gallery-item:nth-child(n) {
+        grid-column: span 12;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="brand-logo">
+        <span class="brand-title">Mana Zamindar's</span>
+        <span class="brand-tagline">Bagara &amp; Heirloom Curries</span>
+      </a>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#menu">The Menu</a></li>
+          <li><a href="#feast">The Feast</a></li>
+          <li><a href="#visit">Visit Us</a></li>
+        </ul>
+      </nav>
+
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <a href="#visit" class="btn-primary nav-cta-desktop">Reserve / Order</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Telangana Kitchen Tradition</span>
+          <h1>Fragrant <span>Bagara Rice</span>, Slow-Simmered Curries.</h1>
+          <p class="hero-lead">
+            At Mana Zamindar's, every meal begins with aged sona masoori grains tempered in pure ghee, whole bay leaves, and star anise—ladled alongside rich, slow-braised Telangana meat and garden-fresh vegetarian gravies.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#menu" class="btn-primary">Explore the Menu</a>
+            <a href="#story" class="btn-secondary">Read Our Story</a>
+          </div>
+
+          <div class="hero-notes">
+            <div class="hero-note-item">
+              <strong>Whole-Spice Tempered</strong>
+              <span>Stone-ground masalas roasted daily</span>
+            </div>
+            <div class="hero-note-item">
+              <strong>Veg &amp; Non-Veg Feasts</strong>
+              <span>Crafted for balanced family dining</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-blob-backdrop"></div>
+          <div class="hero-image-frame">
+            <svg viewBox="0 0 600 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Handcrafted illustration of Bagara Rice and Telangana Curry Thali">
+              <defs>
+                <radialGradient id="thaliBg" cx="50%" cy="50%" r="55%">
+                  <stop offset="0%" stop-color="#F7E6C4"/>
+                  <stop offset="100%" stop-color="#DFC498"/>
+                </radialGradient>
+                <radialGradient id="brassPlate" cx="45%" cy="40%" r="55%">
+                  <stop offset="0%" stop-color="#F3CE7A"/>
+                  <stop offset="70%" stop-color="#C9933B"/>
+                  <stop offset="100%" stop-color="#9A6B21"/>
+                </radialGradient>
+                <radialGradient id="curryRed" cx="40%" cy="35%" r="60%">
+                  <stop offset="0%" stop-color="#C8533B"/>
+                  <stop offset="100%" stop-color="#7D2618"/>
+                </radialGradient>
+                <radialGradient id="curryGreen" cx="40%" cy="35%" r="60%">
+                  <stop offset="0%" stop-color="#5E8048"/>
+                  <stop offset="100%" stop-color="#314925"/>
+                </radialGradient>
+              </defs>
+              <rect width="600" height="620" fill="url(#thaliBg)"/>
+              <circle cx="300" cy="315" r="245" fill="url(#brassPlate)"/>
+              <circle cx="300" cy="315" r="222" fill="#3A5A40"/>
+              <path d="M90 315 Q300 285 510 315" stroke="#4D7354" stroke-width="4" fill="none" opacity="0.6"/>
+              <path d="M115 255 Q300 230 485 255" stroke="#4D7354" stroke-width="3" fill="none" opacity="0.45"/>
+              <path d="M115 375 Q300 350 485 375" stroke="#4D7354" stroke-width="3" fill="none" opacity="0.45"/>
+              <!-- Mound of Bagara Rice -->
+              <ellipse cx="265" cy="345" rx="125" ry="105" fill="#FFF8E7"/>
+              <ellipse cx="265" cy="340" rx="115" ry="92" fill="#F9EBC8"/>
+              <!-- Caramelized onions, mint & whole spices on rice -->
+              <path d="M225 320 Q245 305 265 322" stroke="#8B4513" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <path d="M275 345 Q295 330 310 350" stroke="#7A3810" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <path d="M240 368 Q262 355 280 372" stroke="#8B4513" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              <ellipse cx="255" cy="332" rx="12" ry="6" transform="rotate(-25 255 332)" fill="#4D7C3E"/>
+              <ellipse cx="288" cy="322" rx="11" ry="5" transform="rotate(20 288 322)" fill="#3A5A40"/>
+              <circle cx="235" cy="348" r="4" fill="#5A2E14"/>
+              <circle cx="295" cy="365" r="3.5" fill="#5A2E14"/>
+              <!-- Katori 1: Mutton / Non-Veg Curry -->
+              <circle cx="415" cy="240" r="68" fill="#E3B96A"/>
+              <circle cx="415" cy="240" r="58" fill="url(#curryRed)"/>
+              <circle cx="400" cy="230" r="14" fill="#9E3422"/>
+              <circle cx="428" cy="248" r="12" fill="#8C2A19"/>
+              <ellipse cx="415" cy="238" rx="8" ry="4" fill="#598245"/>
+              <!-- Katori 2: Gutti Vankaya / Veg Curry -->
+              <circle cx="250" cy="180" r="62" fill="#E3B96A"/>
+              <circle cx="250" cy="180" r="52" fill="#A95C2B"/>
+              <ellipse cx="242" cy="176" rx="15" ry="11" fill="#562846"/>
+              <ellipse cx="262" cy="186" rx="14" ry="10" fill="#4A203B"/>
+              <!-- Katori 3: Dalcha / Raita -->
+              <circle cx="425" cy="395" r="56" fill="#E3B96A"/>
+              <circle cx="425" cy="395" r="47" fill="url(#curryGreen)"/>
+              <circle cx="425" cy="395" r="8" fill="#D99B26"/>
+              <text x="300" y="588" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#5C4426" letter-spacing="2">MANA ZAMINDAR'S THALI</text>
+            </svg>
+          </div>
+          <div class="floating-badge">
+            <div class="floating-badge-label">House Signature</div>
+            <div class="floating-badge-title">Zamindar's Mutton Curry &amp; Bagara</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="heritage" id="story">
+      <div class="container heritage-grid">
+        <div class="heritage-collage">
+          <div class="collage-card">
+            <svg viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Clay handi pot slow cooking">
+              <rect width="300" height="360" fill="#E8D8C3"/>
+              <ellipse cx="150" cy="220" rx="95" ry="75" fill="#A44A38"/>
+              <ellipse cx="150" cy="165" rx="72" ry="24" fill="#7D3324"/>
+              <ellipse cx="150" cy="162" rx="64" ry="16" fill="#D99B26"/>
+              <path d="M120 120 Q112 95 124 72" stroke="#FFFDF9" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.65"/>
+              <path d="M150 115 Q142 88 154 62" stroke="#FFFDF9" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.75"/>
+              <path d="M180 122 Q172 95 184 74" stroke="#FFFDF9" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6"/>
+              <text x="150" y="330" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#4E3B31">Slow-Dum Clay Handi</text>
+            </svg>
+          </div>
+          <div class="collage-card">
+            <svg viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Whole aromatic spices">
+              <rect width="300" height="360" fill="#DFCBB2"/>
+              <circle cx="150" cy="175" r="88" fill="#C68E45"/>
+              <circle cx="150" cy="175" r="76" fill="#FAF0DC"/>
+              <circle cx="130" cy="155" r="18" fill="#D99B26"/>
+              <circle cx="172" cy="160" r="16" fill="#B85042"/>
+              <circle cx="145" cy="195" r="19" fill="#3A5A40"/>
+              <rect x="115" y="172" width="44" height="8" rx="4" transform="rotate(-22 115 172)" fill="#7C4425"/>
+              <text x="150" y="330" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#4E3B31">Whole Roasted Spices</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="heritage-text">
+          <span class="eyebrow">Our Heritage</span>
+          <h2>From the Zamindar's Kitchen</h2>
+          <p>
+            In old Telangana households, Bagara Annam was never a side dish—it was the quiet centerpiece of celebratory afternoons. Light enough to let bold curries shine, yet deeply fragrant with caramelized onions, mint, and whole garam masala.
+          </p>
+          <p>
+            We cook in heavy-bottomed vessels over gentle heat so spices bloom without bitterness. Whether you prefer tender country chicken, bone-in mutton, or roasted stuffed brinjals simmered in sesame-peanut gravy, every plate arrives warm and unhurried.
+          </p>
+
+          <div class="pillars-grid">
+            <div class="pillar-box">
+              <h4>Slow-Dum Vessels</h4>
+              <p>Sealed pots lock in the aroma of ghee, shahi jeera, and fresh pudina.</p>
+            </div>
+            <div class="pillar-box">
+              <h4>Heirloom Gravies</h4>
+              <p>Roasted poppy seeds, coconut, and peanuts ground fresh each morning.</p>
+            </div>
+            <div class="pillar-box">
+              <h4>Warm Hospitality</h4>
+              <p>Generous portions meant to be shared around one table.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Curated Fare</span>
+          <h2>Bagara Rice &amp; Signature Curries</h2>
+          <p>Filter between our complete Bagara meal combos, hearty non-vegetarian gravies, and traditional vegetarian classics.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Menu Categories">
+          <button class="filter-btn active" data-filter="all">All Dishes</button>
+          <button class="filter-btn" data-filter="combos">Signature Bagara Combos</button>
+          <button class="filter-btn" data-filter="nonveg">Non-Veg Curries</button>
+          <button class="filter-btn" data-filter="veg">Veg Curries</button>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card" data-category="combos nonveg">
+            <div class="menu-card-media">
+              <span class="diet-badge"><span class="diet-dot nonveg"></span>Non-Veg</span>
+              <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="250" fill="#EFE2CE"/>
+                <ellipse cx="145" cy="135" rx="85" ry="62" fill="#FFF7E2"/>
+                <path d="M115 120 Q135 108 155 122" stroke="#8A4418" stroke-width="3.5" fill="none"/>
+                <ellipse cx="160" cy="142" rx="10" ry="5" fill="#3A5A40"/>
+                <circle cx="275" cy="128" r="64" fill="#B85042"/>
+                <circle cx="275" cy="128" r="54" fill="#8C2A1C"/>
+                <circle cx="262" cy="120" r="14" fill="#631A10"/>
+                <circle cx="288" cy="136" r="12" fill="#631A10"/>
+              </svg>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h3 class="menu-card-title">Zamindar's Mutton Bagara Feast</h3>
+                <span class="menu-card-price">&#8377;380</span>
+              </div>
+              <p class="menu-card-desc">
+                Ghee-tempered Bagara rice paired with bone-in Telangana mutton slow-braised in roasted coriander, black pepper, and caramelized onion gravy.
+              </p>
+              <div class="menu-card-meta">
+                <span class="spice-meter">Spice: Medium-Hot</span>
+                <span class="pairing-tag">Includes Raita &amp; Dalcha</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="combos veg">
+            <div class="menu-card-media">
+              <span class="diet-badge"><span class="diet-dot veg"></span>Pure Veg</span>
+              <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="250" fill="#E7EFE4"/>
+                <ellipse cx="145" cy="135" rx="85" ry="62" fill="#FFF7E2"/>
+                <ellipse cx="145" cy="125" rx="11" ry="5" fill="#3A5A40"/>
+                <circle cx="275" cy="128" r="64" fill="#C98A3C"/>
+                <circle cx="275" cy="128" r="54" fill="#A45B28"/>
+                <ellipse cx="262" cy="122" rx="16" ry="12" fill="#592848"/>
+                <ellipse cx="288" cy="135" rx="15" ry="11" fill="#4A1F3B"/>
+              </svg>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h3 class="menu-card-title">Gutti Vankaya &amp; Bagara Thali</h3>
+                <span class="menu-card-price">&#8377;260</span>
+              </div>
+              <p class="menu-card-desc">
+                Baby purple brinjals stuffed with roasted sesame, peanuts, and tamarind masala, served over steaming aromatic Bagara rice.
+              </p>
+              <div class="menu-card-meta">
+                <span class="spice-meter">Spice: Balanced</span>
+                <span class="pairing-tag">Includes Mirchi Ka Salan</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="nonveg">
+            <div class="menu-card-media">
+              <span class="diet-badge"><span class="diet-dot nonveg"></span>Non-Veg</span>
+              <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="250" fill="#F2DFD8"/>
+                <circle cx="200" cy="128" r="76" fill="#3B322C"/>
+                <circle cx="200" cy="128" r="66" fill="#A93221"/>
+                <circle cx="182" cy="118" r="16" fill="#781E12"/>
+                <circle cx="216" cy="136" r="15" fill="#781E12"/>
+                <ellipse cx="200" cy="115" rx="12" ry="5" fill="#3A5A40"/>
+              </svg>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h3 class="menu-card-title">Natu Kodi Pulusu</h3>
+                <span class="menu-card-price">&#8377;340</span>
+              </div>
+              <p class="menu-card-desc">
+                Rustic country chicken simmered in a fiery Guntur chilli, freshly grated coconut, and curry leaf broth built to soak into Bagara rice.
+              </p>
+              <div class="menu-card-meta">
+                <span class="spice-meter">Spice: Fiery</span>
+                <span class="pairing-tag">Best with Bagara</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="veg">
+            <div class="menu-card-media">
+              <span class="diet-badge"><span class="diet-dot veg"></span>Pure Veg</span>
+              <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="250" fill="#F5ECD8"/>
+                <circle cx="200" cy="128" r="76" fill="#C4934A"/>
+                <circle cx="200" cy="128" r="66" fill="#E3AD48"/>
+                <rect x="172" y="106" width="22" height="22" rx="4" fill="#FFFDF7"/>
+                <rect x="204" y="114" width="22" height="22" rx="4" fill="#FFFDF7"/>
+                <rect x="186" y="134" width="22" height="20" rx="4" fill="#FFFDF7"/>
+              </svg>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h3 class="menu-card-title">Paneer Kurma Nizami</h3>
+                <span class="menu-card-price">&#8377;270</span>
+              </div>
+              <p class="menu-card-desc">
+                Soft cottage cheese cubes folded into a velvety cashew, poppy seed, and green cardamom gravy finished with a touch of saffron.
+              </p>
+              <div class="menu-card-meta">
+                <span class="spice-meter">Spice: Mild &amp; Rich</span>
+                <span class="pairing-tag">Best with Bagara</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="combos nonveg">
+            <div class="menu-card-media">
+              <span class="diet-badge"><span class="diet-dot nonveg"></span>Non-Veg</span>
+              <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="250" fill="#EFE4D6"/>
+                <ellipse cx="145" cy="135" rx="85" ry="62" fill="#FFF7E2"/>
+                <circle cx="275" cy="128" r="64" fill="#C76238"/>
+                <circle cx="275" cy="128" r="54" fill="#9E421E"/>
+                <circle cx="268" cy="125" r="15" fill="#732B10"/>
+              </svg>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h3 class="menu-card-title">Telangana Kodi Kura &amp; Bagara</h3>
+                <span class="menu-card-price">&#8377;310</span>
+              </div>
+              <p class="menu-card-desc">
+                Homestyle chicken curry infused with stone-flower (dagad phool), ginger-garlic paste, and fresh coriander alongside warm Bagara rice.
+              </p>
+              <div class="menu-card-meta">
+                <span class="spice-meter">Spice: Medium</span>
+                <span class="pairing-tag">Includes Onion Raita</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card" data-category="veg">
+            <div class="menu-card-media">
+              <span class="diet-badge"><span class="diet-dot veg"></span>Pure Veg</span>
+              <svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg">
+                <rect width="400" height="250" fill="#EBF0E2"/>
+                <circle cx="200" cy="128" r="76" fill="#4D6B48"/>
+                <circle cx="200" cy="128" r="66" fill="#D49B35"/>
+                <circle cx="185" cy="120" r="13" fill="#8FB36B"/>
+                <circle cx="214" cy="134" r="12" fill="#8FB36B"/>
+              </svg>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h3 class="menu-card-title">Kaddu Ka Dalcha</h3>
+                <span class="menu-card-price">&#8377;210</span>
+              </div>
+              <p class="menu-card-desc">
+                Tangy chana dal slow-cooked with tender bottle gourd, raw mango, tamarind pulp, and aromatic whole spices—the classic companion to Bagara.
+              </p>
+              <div class="menu-card-meta">
+                <span class="spice-meter">Spice: Mild &amp; Tangy</span>
+                <span class="pairing-tag">Classic Companion</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="feast">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">The Feast</span>
+          <h2>Textures of Tradition</h2>
+          <p>Fluffy long-grain rice, brass ladles, roasted spices, and slow-simmered gravies served fresh from our kitchen.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <svg viewBox="0 0 500 360" xmlns="http://www.w3.org/2000/svg">
+              <rect width="500" height="360" fill="#E6D5BC"/>
+              <ellipse cx="250" cy="195" rx="175" ry="118" fill="#FFF7E2"/>
+              <path d="M180 175 Q220 155 255 180" stroke="#8B4513" stroke-width="5" fill="none"/>
+              <path d="M245 215 Q285 195 320 220" stroke="#7A3810" stroke-width="5" fill="none"/>
+              <ellipse cx="235" cy="185" rx="16" ry="8" fill="#3A5A40"/>
+              <ellipse cx="285" cy="172" rx="14" ry="7" fill="#4D7C3E"/>
+            </svg>
+            <figcaption class="gallery-caption">Aromatic Bagara Rice tempered in pure cow ghee</figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="300" fill="#DEC8B4"/>
+              <circle cx="200" cy="145" r="105" fill="#9E3422"/>
+              <circle cx="178" cy="132" r="22" fill="#6E1D10"/>
+              <circle cx="222" cy="154" r="20" fill="#6E1D10"/>
+            </svg>
+            <figcaption class="gallery-caption">Slow-braised Zamindar Mutton Gravy</figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <svg viewBox="0 0 320 300" xmlns="http://www.w3.org/2000/svg">
+              <rect width="320" height="300" fill="#D8E2D4"/>
+              <circle cx="160" cy="145" r="95" fill="#3A5A40"/>
+              <circle cx="160" cy="145" r="65" fill="#FFF7E2"/>
+            </svg>
+            <figcaption class="gallery-caption">Banana Leaf Lunch Spread</figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+              <rect width="400" height="280" fill="#EADAC6"/>
+              <circle cx="145" cy="135" r="48" fill="#D99B26"/>
+              <circle cx="255" cy="135" r="48" fill="#B85042"/>
+            </svg>
+            <figcaption class="gallery-caption">Daily Roasted Whole Spices</figcaption>
+          </figure>
+
+          <figure class="gallery-item">
+            <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg">
+              <rect width="700" height="280" fill="#E6DEC8"/>
+              <circle cx="210" cy="135" r="78" fill="#A45B28"/>
+              <circle cx="350" cy="135" r="78" fill="#D99B26"/>
+              <circle cx="490" cy="135" r="78" fill="#4D6B48"/>
+            </svg>
+            <figcaption class="gallery-caption">Vegetarian curries, mirchi ka salan, and cooling raita</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="visit">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Mana Zamindar's</h3>
+          <p>
+            Celebrating the warmth of Telangana's Bagara rice and slow-cooked curry heritage. Come hungry, dine unhurried, and leave like family.
+          </p>
+          <a
+            href="https://wa.me/919876543210?text=Hello%20Mana%20Zamindar's!%20I%20would%20like%20to%20reserve%20a%20table%20or%20place%20an%20order."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="whatsapp-btn"
+          >
+            Order / Reserve on WhatsApp
+          </a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Kitchen Hours</h4>
+          <ul class="footer-list">
+            <li><strong>Lunch Feast:</strong> 12:00 PM &ndash; 3:45 PM</li>
+            <li><strong>Dinner Service:</strong> 7:00 PM &ndash; 11:00 PM</li>
+            <li>Open all 7 days of the week</li>
+            <li>Family &amp; Bulk Catering Available</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Find Us</h4>
+          <ul class="footer-list">
+            <li>Plot 42, Heritage Lane, Jubilee Hills / Madhapur Road, Hyderabad, Telangana</li>
+            <li><strong>Phone:</strong> +91 98765 43210</li>
+            <li><strong>Email:</strong> namaste@manazamindars.in</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Mana Zamindar's. Crafted with warmth &amp; whole spices.</span>
+        <span>Vegetarian &amp; Non-Vegetarian Kitchens</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const navLinks = document.getElementById('navLinks');
+
+      if (mobileMenuBtn && navLinks) {
+        mobileMenuBtn.addEventListener('click', () => {
+          navLinks.classList.toggle('open');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+          });
+        });
+      }
+
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const menuCards = document.querySelectorAll('.menu-card');
+
+      filterButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          filterButtons.forEach(btn => btn.classList.remove('active'));
+          button.classList.add('active');
+
+          const filterValue = button.getAttribute('data-filter');
+
+          menuCards.forEach(card => {
+            const categories = card.getAttribute('data-category').split(' ');
+            if (filterValue === 'all' || categories.includes(filterValue)) {
+              card.classList.remove('hidden');
+              card.style.animation = 'none';
+              card.offsetHeight;
+              card.style.animation = null;
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
